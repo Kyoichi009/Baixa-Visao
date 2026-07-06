@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Baixa Visão • Blog Projeto</title>
+    <style>
+        /* Y2K / Acid Graphic Palette & Typography */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #FDF9F3; /* Off-white / Creme da imagem */
+            --text-color: #111111;
+            --accent-pink: #FFD3E8; /* Rosa claro Y2K autêntico */
+            --dark-gray: #222222;
+            --border-radius-lg: 24px;
+            --border-radius-sm: 14px;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 11pt;
+            line-height: 1.6;
+        }
+
+        /* Top Accessibility Bar */
+        .accessibility-bar {
+            background-color: var(--dark-gray);
+            padding: 10px 15px;
+            display: table;
+            width: 100%;
+        }
+        
+        .accessibility-right {
+            text-align: right;
+        }
+
+        .acc-btn {
+            background-color: var(--accent-pink);
+            color: #000000;
+            border: none;
+            padding: 6px 14px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-left: 8px;
+            font-size: 10pt;
+        }
+
+        /* Header Y2K Aesthetics */
+        header {
+            padding: 25px 30px;
+            border-bottom: 2px solid var(--dark-gray);
+            margin-bottom: 20px;
+        }
+
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .logo {
+            font-size: 20pt;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            background-color: var(--accent-pink);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .nav-links {
+            text-align: right;
+            vertical-align: middle;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+            font-size: 11pt;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px 40px 20px;
+        }
+
+        /* Hero Banner */
+        .hero {
+            text-align: center;
+            padding: 40px 10px;
+            background-color: #FFFFFF;
+            border: 2px solid var(--dark-gray);
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 35px;
+            box-shadow: 4px 4px 0px var(--dark-gray);
+        }
+
+        .hero h1 {
+            font-size: 24pt;
+            margin: 0 0 10px 0;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 12pt;
+            margin: 0;
+            color: #555555;
+        }
+
+        /* Info Section */
+        .info-section {
+            background-color: #FFFFFF;
+            border: 2px solid var(--dark-gray);
+            border-radius: var(--border-radius-lg);
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-size: 16pt;
+            margin-top: 0;
+            letter-spacing: -0.5px;
+            border-left: 5px solid var(--accent-pink);
+            padding-left: 10px;
+        }
+
+        /* Grid de Informações Técnicas */
+        .info-grid {
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .info-grid td {
+            padding: 10px;
+            vertical-align: top;
+            background-color: #FDFBFA;
+            border: 1px solid #E0E0E0;
+            border-radius: var(--border-radius-sm);
+        }
+
+        /* Blog Section */
+        .blog-title-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .blog-badge {
+            background-color: var(--dark-gray);
+            color: #FFFFFF;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 10pt;
+            display: inline-block;
+        }
+
+        /* Post Card (Y2K Black Box Style) */
+        .post-card {
+            background-color: var(--dark-gray);
+            color: #FFFFFF;
+            border-radius: var(--border-radius-lg);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .post-card h3 {
+            color: var(--accent-pink);
+            font-size: 14pt;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* Image Display Box */
+        .image-box {
+            background-color: #333333;
+            border: 2px dashed var(--accent-pink);
+            border-radius: var(--border-radius-sm);
+            height: 180px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: table;
+            width: 100%;
+        }
+
+        .image-box span {
+            display: table-cell;
+            vertical-align: middle;
+            color: #AAAAAA;
+            font-size: 10pt;
+        }
+
+        .desc-button {
+            background-color: var(--accent-pink);
+            color: #000000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 10pt;
+            transition: transform 0.1s;
+        }
+
+        .desc-button:active {
+            transform: scale(0.98);
+        }
+
+        .description-text {
+            margin-top: 15px;
+            background-color: #1A1A1A;
+            padding: 15px;
+            border-radius: var(--border-radius-sm);
+            border-left: 3px solid var(--accent-pink);
+            font-size: 10.5pt;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 9pt;
+            border-top: 2px solid var(--dark-gray);
+            color: #666666;
+        }
+
+        /* --- HIGH CONTRAST MODE --- */
+        body.high-contrast {
+            --bg-color: #000000;
+            --text-color: #FFFF00;
+            --accent-pink: #FFFF00;
+            --dark-gray: #000000;
+        }
+
+        body.high-contrast .hero, 
+        body.high-contrast .info-section, 
+        body.high-contrast .post-card {
+            background-color: #000000;
+            border: 3px solid #FFFF00;
+            color: #FFFF00;
+            box-shadow: none;
+        }
+
+        body.high-contrast .image-box {
+            border: 2px dashed #FFFF00;
+            background-color: #000000;
+        }
+
+        body.high-contrast .image-box span {
+            color: #FFFF00;
+        }
+
+        body.high-contrast .desc-button {
+            background-color: #FFFF00;
+            color: #000000;
+            border: 2px solid #FFFF00;
+        }
+
+        body.high-contrast .description-text {
+            background-color: #000000;
+            border: 1px solid #FFFF00;
+            color: #FFFF00;
+        }
+        
+        body.high-contrast header {
+            border-bottom: 2px solid #FFFF00;
+        }
+        
+        body.high-contrast .nav-links a {
+            color: #FFFF00;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Acessibilidade -->
+    <div class="accessibility-bar">
+        <table style="width: 100%;">
+            <tr>
+                <td style="color: #FFF; font-weight: bold; font-size: 9pt; vertical-align: middle;">Acessibilidade:</td>
+                <td class="accessibility-right">
+                    <button class="acc-btn" onclick="changeFontSize('increase')">A+</button>
+                    <button class="acc-btn" onclick="changeFontSize('decrease')">A-</button>
+                    <button class="acc-btn" onclick="toggleContrast()">Alto Contraste</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header>
+        <table class="header-table">
+            <tr>
+                <td class="logo"><span>Línguo</span>.Visão</td>
+                <td class="nav-links">
+                    <a href="#sobre">O que é</a>
+                    <a href="#blog">Nosso Blog</a>
+                </td>
+            </tr>
+        </table>
+    </header>
+
+    <div class="container">
+        
+        <!-- Banner Inicial -->
+        <div class="hero">
+            <h1>PROJETO BAIXA VISÃO</h1>
+            <p>Acessibilidade, Design Y2K e Inclusão na Sala de Aula</p>
+        </div>
+
+        <!-- Seção: Mais Informações sobre Baixa Visão -->
+        <div id="sobre" class="info-section">
+            <h2>O que é a Baixa Visão?</h2>
+            <p>A baixa visão (ou visão subnormal) é uma alteração da capacidade visual que não pode ser completamente corrigida com óculos comuns, lentes de contato ou cirurgias. Quem tem baixa visão possui uma percepção visual útil, mas que precisa de auxílio para tarefas diárias.</p>
+            
+            <p>Diferente da cegueira total, as pessoas com baixa visão conseguem enxergar vultos, cores ou letras grandes, desde que o ambiente ou o site ofereça recursos adequados.</p>
+            
+            <h3 style="margin-top: 20px; font-size: 12pt;">Principais Causas e Sintomas</h3>
+            <table class="info-grid">
+                <tr>
+                    <td style="width: 50%;">
+                        <strong>Causas Comuns:</strong><br>
+                        Pode ser congênita (de nascença) ou causada por condições como catarata, glaucoma, retinopatia diabética ou alta miopia estrutural.
+                    </td>
+                    <td style="width: 50%;">
+                        <strong>Principais Necessidades:</strong><br>
+                        Textos com fontes ampliadas, forte contraste entre o fundo e as letras, e a presença de audiodescrição em elementos visuais.
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Seção do Blog da Sala de Aula -->
+        <div id="blog" class="blog-title-container">
+            <div class="blog-badge">DIÁRIO DE PROJETOS</div>
+            <h2 style="border: none; padding: 0; margin-top: 10px; font-size: 18pt;">Blog da Nossa Turma</h2>
+            <p>Acompanhe abaixo as imagens e explicações das atividades que estamos desenvolvendo em sala de aula.</p>
+        </div>
+
+        <!-- IMAGEM 1 DO BLOG -->
+        <div class="post-card">
+            <h3>Projeto 01: Pesquisa Acadêmica e Conceito</h3>
+            <p>Esta foi a nossa primeira atividade em grupo, onde nos reunimos para definir como a estética moderna do site poderia se unir aos critérios de acessibilidade exigidos pelo professor.</p>
+            
+            <!-- Caixa da Imagem 1 -->
+            <div class="image-box">
+                <span>[ Cole a sua Imagem 1 aqui no GitHub ]</span>
+            </div>
+            
+            <button class="desc-button" onclick="toggleDescription('desc-projeto-1')">Acessar Descrição da Imagem</button>
+            
+            <div id="desc-projeto-1" class="description-text hidden">
+                <strong>Descrição da imagem 1:</strong> Fotografia da equipe de estudantes reunida em volta de uma mesa com cadernos e computadores abertos. Na tela do computador principal, é possível ver esboços de formas arredondadas e paletas de cores rosa e preto.
+            </div>
+        </div>
+
+        <!-- IMAGEM 2 DO BLOG -->
+        <div class="post-card">
+            <h3>Projeto 02: Desenvolvimento do Código e Protótipo</h3>
+            <p>Na segunda fase, começamos a estruturar as linhas de código JavaScript para garantir que o aumento de fonte e o contraste não quebrassem nenhum elemento visual do blog.</p>
+            
+            <!-- Caixa da Imagem 2 -->
+            <div class="image-box">
+                <span>[ Cole a sua Imagem 2 aqui no GitHub ]</span>
+            </div>
+            
+            <button class="desc-button" onclick="toggleDescription('desc-projeto-2')">Acessar Descrição da Imagem</button>
+            
+            <div id="desc-projeto-2" class="description-text hidden">
+                <strong>Descrição da imagem 2:</strong> Captura de tela do editor de código exibindo as tags HTML estruturadas. No lado direito, há uma janela aberta no navegador mostrando o teste do botão de contraste mudando as cores do site para preto e amarelo brilhante.
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Projeto Escolar sobre Baixa Visão. Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
+
+    <script>
+        // Função para aumentar e diminuir a fonte de forma geral
+        function changeFontSize(action) {
+            const body = document.body;
+            let currentSize = parseFloat(window.getComputedStyle(body).fontSize);
+
+            // Converte pt para px de forma simples para o navegador interpretar o aumento
+            if (action === 'increase') {
+                body.style.fontSize = (currentSize + 2) + 'px';
+            } else if (action === 'decrease') {
+                if (currentSize > 12) {
+                    body.style.fontSize = (currentSize - 2) + 'px';
+                }
+            }
+        }
+
+        // Função para ativar/desativar Alto Contraste
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        // Função para mostrar/esconder a descrição de cada imagem
+        function toggleDescription(descId) {
+            const descElement = document.getElementById(descId);
+            if (descElement.classList.contains('hidden')) {
+                descElement.classList.remove('hidden');
+            } else {
+                descElement.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
